@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>
+:root{--bg:#F7F6F3;--ink:#2B2621;--deep:#3B342D;--muted:#6A635A;--gold:#E5B773;--acc:#B5521A;--sage:#EBE5D8;--line:#DDD9CF;--green:#8FB06A;--blue:#5E8FB8}
+*{box-sizing:border-box;margin:0}
+html,body{margin:0;background:var(--bg);overflow:hidden}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC",sans-serif;color:var(--ink)}
+#stage{width:2600px;height:1700px;background:var(--bg);padding:80px 100px;position:relative;overflow:hidden;transform-origin:0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end}
+.head .k{font-size:26px;letter-spacing:.22em;font-weight:700;color:var(--acc)}
+.head h1{font-size:104px;line-height:1.1;color:var(--deep);font-weight:700;letter-spacing:.02em;margin-top:10px}
+.head h1 small{font-size:48px;font-weight:500;margin-left:28px}
+.head p{font-size:32px;line-height:1.9;color:var(--muted);text-align:right}
+.bar{width:90px;height:8px;border-radius:4px;background:var(--gold);margin-bottom:22px}
+.root{margin:46px auto 0;width:420px;text-align:center;background:var(--deep);color:#FAF6EE;border-radius:999px;padding:18px 0;font-size:44px;font-weight:700;letter-spacing:.1em}
+.root i{display:block;font-style:normal;font-size:22px;font-weight:400;letter-spacing:.14em;opacity:.8}
+.stem{width:4px;height:44px;background:var(--deep);margin:0 auto}
+.cols{display:flex;position:relative}
+.col{position:relative;padding:60px 14px 0;display:flex;flex-direction:column;align-items:center;gap:0}
+.page{width:100%;border-radius:22px;border:4px solid var(--deep);background:#fff;padding:18px 20px 20px;text-align:center}
+.page{min-height:150px;display:flex;flex-direction:column;justify-content:center}.page h2{white-space:nowrap;font-size:46px;color:var(--deep);letter-spacing:.08em}
+.page p{font-size:22px;color:var(--muted);margin-top:4px}
+.page img{height:150px;display:block;margin:-6px auto 2px}
+.g .page{background:#F8EBD0;border-color:#E5B773}.r .page{background:#F1DCCD;border-color:var(--acc)}.gr .page{background:#E8E8D0;border-color:#BCBB81}.b .page{background:#EBE5D8;border-color:var(--deep)}
+.util .page{background:var(--sage);border-color:#8A8272}
+.v{width:4px;height:30px;background:var(--deep)}
+.kids{width:100%;display:flex;flex-direction:column;gap:14px;margin-top:0}
+.kid{background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:14px 18px;font-size:26px;line-height:1.45}
+.kid b{display:block;font-size:30px;color:var(--deep)}
+.kid span{color:var(--muted);font-size:22px}
+.kid.later,.sub.later{border-style:dashed;border-color:#B5AC9C;background:transparent}
+.later em{font-style:normal;font-size:19px;font-weight:700;color:var(--acc);border:2px solid var(--acc);border-radius:99px;padding:0 10px;margin-left:8px;white-space:nowrap}
+.zones{display:flex;gap:18px;width:100%;margin-top:0}
+.zone{flex:1;display:flex;flex-direction:column;gap:12px}
+.zh{background:var(--deep);color:#FAF6EE;border-radius:14px;text-align:center;padding:10px 0;font-size:32px;font-weight:700;letter-spacing:.06em}
+.zh small{display:block;font-size:19px;font-weight:400;opacity:.8;letter-spacing:.04em}
+.zone .kid{padding:10px 14px;font-size:24px;text-align:center}
+.zone .kid b{font-size:27px}
+.link{position:absolute;left:100px;right:100px;bottom:70px;display:flex;gap:36px;align-items:stretch}
+.link .t{background:var(--deep);color:#FAF6EE;border-radius:22px;padding:22px 30px;font-size:30px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.link .c{flex:1;background:#fff;border:3px solid var(--deep);border-radius:22px;padding:18px 26px;font-size:27px;line-height:1.5;color:var(--ink)}
+.link .c b{color:var(--acc)}
+.leg{position:absolute;right:100px;top:560px}
+
+.drop{position:absolute;top:0;left:calc(50% - 2px);width:4px;height:60px;background:var(--deep)}
+.hbar{position:absolute;height:4px;background:var(--deep);top:0}
+.a{opacity:0}.ln,.hbar{transform:scaleY(0);transform-origin:top}.hbar{transform:scaleX(0)}
+.play .a{animation:aIn .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.play .ln{animation:lnY .45s ease-out both;animation-delay:var(--d,0s)}
+.play .hbar{animation:lnX .85s cubic-bezier(.4,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes aIn{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes lnY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes lnX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.a{opacity:1!important;animation:none!important}.ln{transform:none!important;animation:none!important}.hbar{transform:none!important;animation:none!important}}
+</style><body><div id="stage">
+<div class="head"><div><div class="bar"></div><div class="k">ZHANG-HU ECOMUSEUM　WEBSITE ARCHITECTURE</div><h1>網站架構<small>樟湖Ｘ雲科大</small></h1></div>
+<p>樟湖是一座博物館。<br>居民是館員，聚落是展場，雲科大是協作者。</p></div>
+<div class="root">首頁<i>HOME</i></div><div class="stem ln"></div>
+<div class="cols">
+ <div class="col util" style="width:290px"><div class="page"><h2>最新消息</h2><p>計畫動態與公告</p></div><div class="v ln"></div>
+  <div class="kids"><div class="kid"><b>分類瀏覽</b><span>課程、工作坊、考察、成果展</span></div><div class="kid"><b>置頂公告</b><span>如：豐山村考察專區</span></div></div></div>
+ <div class="col g" style="width:480px"><div class="page"><h2>實踐廳</h2><p>雲科大是協作者</p></div><div class="v ln"></div>
+  <div class="kids"><div class="kid"><b>智地中心與本計畫</b><span>理念、團隊、合作單位</span></div>
+  <div class="kid"><b>歷年研究成果檔案夾</b><span>依年度（2019–2026）／依主題（竹、茶、藍染、步道、宮廟、料理、高齡…）</span></div>
+  <div class="kid"><b>我們的新發現</b><span>調查過程的發現與方法紀錄</span></div>
+  <div class="kid"><b>旅行商店提案</b><span>實境遊戲、視覺、遊程服務設計</span></div>
+  <div class="kid"><b>設計應用與歷年海報</b></div></div></div>
+ <div class="col gr" style="width:960px"><div class="page"><h2>特展室</h2><p>聚落是展場　認識樟湖的背景</p></div><div class="v ln"></div>
+  <div class="zones">
+   <div class="zone"><div class="zh">人文展區<small>人與聚落的故事</small></div><div class="kid"><b>聚落歷史館</b><span>地名沿革、社區問題</span></div><div class="kid"><b>祭典廟宇館</b><span>廟宇、謝平安祭</span></div><div class="kid"><b>樟湖餐館</b><span>特殊料理、廣東黎檬</span></div><div class="kid later"><b>樂齡館<em>後續開放</em></b><span>高齡議題</span></div></div>
+   <div class="zone"><div class="zh">產業展區<small>手作與產業的變遷</small></div><div class="kid"><b>樟湖茶館</b><span>農業史、烏龍茶製程</span></div><div class="kid"><b>藍染工坊</b><span>藍染製成、夾纈工藝</span></div><div class="kid"><b>造紙遺址館</b><span>五個礐造紙寮、用具、竹纖維醃製</span></div></div>
+   <div class="zone"><div class="zh">自然展區<small>山水與生態</small></div><div class="kid"><b>山水與生態館</b><span>一座館，三個主題</span></div><div class="kid"><b>地形與風景</b><span>風景區16景今昔對比</span></div><div class="kid"><b>古步道</b><span>步道與居民生活</span></div><div class="kid later"><b>動植物生態<em>後續補入</em></b></div></div>
+  </div></div>
+ <div class="col r" style="width:430px"><div class="page"><h2>街角館</h2><p>居民是館員</p></div><div class="v ln"></div>
+  <div class="kids"><div class="kid"><b>三位領隊</b><span>小樟→特展室　小湖→映像館　小村→實踐廳</span></div><div class="kid"><b>人物頁（受訪者）</b><span>身份、金句、訪談內容、聽他說</span></div><div class="kid"><b>訪談資料庫</b><span>107 筆紀錄</span></div></div></div>
+ <div class="col b" style="width:380px"><div class="page"><h2>映像館</h2><p>樟湖映畫</p></div><div class="v ln"></div>
+  <div class="kids"><div class="kid"><b>精選影片</b></div><div class="kid"><b>影片分類</b><span>紀錄片、訪談短片、工作坊花絮、成果展</span></div><div class="kid"><b>影片中的人與地方</b><span>連到街角館、特展室</span></div></div></div>
+ <div class="col util" style="width:340px"><div class="page"><h2>前往樟湖</h2><p>來實地走走</p></div><div class="v ln"></div>
+  <div class="kids"><div class="kid"><b>怎麼去</b><span>自駕、大眾運輸、停車</span></div><div class="kid"><b>可以去哪裡</b><span>對應各館與受訪者</span></div><div class="kid"><b>造訪小提醒</b></div><div class="kid later"><b>探險地圖<em>後續開放</em></b></div></div></div>
+</div>
+<div class="link"><div class="t">雙向連結</div>
+ <div class="c"><b>館 ⇄ 人物</b>　每一館底部有「相關人物」連到街角館；人物頁再連回相關的館。</div>
+ <div class="c"><b>各館 → 實踐廳</b>　各館只放連結，歷年成果集中在實踐廳的檔案夾。</div>
+ <div class="c"><b>虛線</b>　後續開放的內容。</div></div>
+</div><script>
+(function(){
+var st=document.getElementById('stage');
+function fit(){var s=innerWidth/2600;st.style.transform='scale('+s+')'}
+fit();addEventListener('resize',fit);
+var cols=[].slice.call(st.querySelectorAll('.col')),cw=st.querySelector('.cols'),root=st.querySelector('.root');
+function R(e){var r=e.getBoundingClientRect(),s=innerWidth/2600;return {l:r.left/s,w:r.width/s,t:r.top/s}}
+function setup(){
+  var base=R(cw),xr=R(root).l+R(root).w/2-base.l;
+  var xs=cols.map(function(c){var r=R(c);return r.l+r.w/2-base.l});
+  var hb=document.createElement('div');hb.className='hbar';
+  hb.style.left=xs[0]+'px';hb.style.width=(xs[xs.length-1]-xs[0])+'px';hb.style.transformOrigin=(xr-xs[0])+'px 50%';
+  hb.style.setProperty('--d','1.0s');cw.appendChild(hb);
+  var maxd=Math.max.apply(null,xs.map(function(x){return Math.abs(x-xr)}));
+  st.querySelector('.root').classList.add('a');st.querySelector('.root').style.setProperty('--d','.1s');
+  st.querySelector('.stem').style.setProperty('--d','.55s');
+  cols.forEach(function(c,i){
+    var d=1.15+0.85*Math.abs(xs[i]-xr)/maxd;
+    var dr=document.createElement('i');dr.className='drop ln';dr.style.setProperty('--d',d+'s');c.insertBefore(dr,c.firstChild);
+    var pg=c.querySelector('.page');pg.classList.add('a');var pd=d+.35;pg.style.setProperty('--d',pd+'s');
+    c.querySelector('.v').style.setProperty('--d',(pd+.3)+'s');
+    var t=pd+.75;
+    [].forEach.call(c.querySelectorAll('.zone'),function(z,zi){
+      var zt=t+zi*.22;var zh=z.querySelector('.zh');zh.classList.add('a');zh.style.setProperty('--d',zt+'s');
+      [].forEach.call(z.querySelectorAll('.kid'),function(k,ki){k.classList.add('a');k.style.setProperty('--d',(zt+.3+ki*.16)+'s')});
+    });
+    [].forEach.call(c.querySelectorAll('.kids > .kid'),function(k,ki){k.classList.add('a');k.style.setProperty('--d',(t+ki*.16)+'s')});
+  });
+  var lk=st.querySelector('.link');lk.classList.add('a');lk.style.setProperty('--d','4.3s');
+}
+setup();
+function play(){st.classList.remove('play');void st.offsetWidth;st.classList.add('play')}
+addEventListener('message',function(e){if(e.data==='arch-play')play();else if(e.data==='arch-reset')st.classList.remove('play')});
+if(window.parent===window)setTimeout(play,400);
+else try{window.parent.postMessage('arch-ready','*')}catch(_){}
+})();
+</script></body></html>
